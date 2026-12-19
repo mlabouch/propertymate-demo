@@ -4,6 +4,8 @@ A working demonstration of **PropertyMate**, the property management platform fo
 Australian real estate agencies described in the PropertyMate business case: rent roll
 through to portals, with a sales CRM in the same login.
 
+Live demo (password protected): <https://propertymate-demo.vercel.app>
+
 It is a self-contained local web application — Python 3 standard library and SQLite on
 the server, vanilla JavaScript and CSS in the browser. No npm install, no build step,
 no external services.
@@ -48,10 +50,11 @@ $env:SITE_PASSWORD = "choose-a-password"
 python app.py --port 4300
 ```
 
-The app is also deployable to Vercel: `app.py` exposes a WSGI callable named `app`, which
-Vercel detects from the project root. On Vercel, SQLite is created in `/tmp`, so the demo
-data resets on cold starts and edits do not persist between instances; that is fine for a
-demonstration but a real deployment would use a managed database.
+The app is also deployable to Vercel: `app.py` exposes both a WSGI callable named `app` and
+the `BaseHTTPRequestHandler` subclass `Handler`, either of which Vercel's Python runtime can
+load. On Vercel, SQLite is created in `/tmp`, so the demo data resets on cold starts and
+edits do not persist between instances; that is fine for a demonstration but a real
+deployment would use a managed database.
 
 ## Screens
 

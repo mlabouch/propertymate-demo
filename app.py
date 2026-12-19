@@ -1200,6 +1200,7 @@ class Handler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
+        _ensure_ready()
         parsed = urllib.parse.urlparse(self.path)
         path = self._request_path()
         args = urllib.parse.parse_qs(self._request_query())
@@ -1348,6 +1349,7 @@ class Handler(BaseHTTPRequestHandler):
         return {"rows": rows, "count": len(rows), "resource": resource}, 200
 
     def do_POST(self):
+        _ensure_ready()
         parsed = urllib.parse.urlparse(self.path)
         path = self._request_path()
         if path == "/login":
@@ -1493,6 +1495,7 @@ class Handler(BaseHTTPRequestHandler):
         raise ValueError("Unknown action")
 
     def do_PATCH(self):
+        _ensure_ready()
         path = self._request_path()
         if not self._gate(path):
             return
