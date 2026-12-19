@@ -30,6 +30,9 @@ login.
 - Portal previews open by code (owner `OW-1042`, tenant `TN-2001`) and the tenant repair form
   creates a real maintenance job
 - Resetting the demo workspace rebuilds the seed from scratch
+- Published at <https://propertymate-demo.vercel.app> behind a password gate
+  (`SITE_PASSWORD`), with the source at
+  <https://github.com/mlabouch/propertymate-demo>; Vercel deploys on push to `main`
 
 ## Key files
 
